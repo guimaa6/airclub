@@ -9,6 +9,7 @@ import AccessoriesBento from "@/components/AccessoriesBento/AccessoriesBento";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import Image from "next/image";
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -49,7 +50,8 @@ export default function Home() {
       <AccessoriesBento />
       
       {/* Footer minimalista Apple */}
-      <footer style={{ padding: '4rem 2rem', textAlign: 'center', backgroundColor: '#f5f5f7', color: '#86868b', fontSize: '0.9rem' }}>
+      <footer style={{ padding: '4rem 2rem', textAlign: 'center', backgroundColor: '#f5f5f7', color: '#86868b', fontSize: '0.9rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+        <Image src="/images/airlogo.png" alt="AirClub Logo" width={40} height={40} style={{ opacity: 0.5 }} />
         <p>Copyright © 2026 AirClub. Todos os direitos reservados.</p>
       </footer>
     </main>

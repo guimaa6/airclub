@@ -6,7 +6,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import styles from './ScrollCamera.module.css';
 
-// Registro de plugins para garantir que rodem no client
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
 }
@@ -19,67 +18,58 @@ interface ScrollCameraProps {
 
 export default function ScrollCamera({ card1Src, card2Src, card3Src }: ScrollCameraProps) {
   const containerRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const card1Ref = useRef<HTMLDivElement>(null);
-  const card2Ref = useRef<HTMLDivElement>(null);
-  const card3Ref = useRef<HTMLDivElement>(null);
+  
+  // Um set de imagens suficientemente longo para cobrir telas grandes sem "buracos"
+  const baseCards = [card1Src, card2Src, card3Src, card1Src, card2Src, card3Src];
 
-  useGSAP(() => {
-    // Definindo estados iniciais com gsap.set
-    gsap.set(card1Ref.current, { x: '-120%', opacity: 0 });
-    gsap.set(card2Ref.current, { y: 80, opacity: 0 });
-    gsap.set(card3Ref.current, { x: '120%', opacity: 0 });
-    gsap.set(titleRef.current, { y: 0 });
-
-    const tl = gsap.timeline({
+  const { contextSafe } = useGSAP(() => {
+    // Animação de fade in do título
+    gsap.from(titleRef.current, {
+      y: 40,
+      opacity: 0,
+      duration: 1,
+      ease: 'power3.out',
       scrollTrigger: {
         trigger: containerRef.current,
-        start: 'top top',
-        end: '+=200%',
-        pin: true,
-        scrub: 1.2,
+        start: 'top 80%',
       }
     });
 
-    // 1. Mudança de background gradual ao longo de toda a timeline (duration: 1 representa 100% do scroll)
-    tl.to(containerRef.current, {
-      backgroundColor: '#0a0a0a',
-      duration: 1,
+    // Animação infinita (seamless loop) do carrossel
+    // Movimentando para -50% (exatamente o final do set 1)
+    const tl = gsap.timeline({ repeat: -1 });
+    tl.to(trackRef.current, {
+      xPercent: -50,
+      duration: 35, // Velocidade moderada
       ease: 'none',
-    }, 0);
+    });
 
-    // 2. Parallax reverso do título: sobe 40px ao rolar para baixo, simulando proximidade
-    tl.to(titleRef.current, {
-      y: -40,
-      duration: 1,
-      ease: 'none',
-    }, 0);
-
-    // 3. Card 1 entra da esquerda aos 20% do scrub
-    tl.to(card1Ref.current, {
-      x: '0%',
-      opacity: 1,
-      duration: 0.25,
-      ease: 'power3.out'
-    }, 0.2);
-
-    // 4. Card 2 entra de baixo aos 45% do scrub
-    tl.to(card2Ref.current, {
-      y: 0,
-      opacity: 1,
-      duration: 0.25,
-      ease: 'power3.out'
-    }, 0.45);
-
-    // 5. Card 3 entra da direita aos 70% do scrub
-    tl.to(card3Ref.current, {
-      x: '0%',
-      opacity: 1,
-      duration: 0.25,
-      ease: 'power3.out'
-    }, 0.7);
+    // Salvamos a timeline no container para acessar nos eventos de hover
+    (containerRef.current as any).carouselTl = tl;
 
   }, { scope: containerRef });
+
+  const handleMouseEnter = contextSafe((e: React.MouseEvent<HTMLDivElement>) => {
+    const tl = (containerRef.current as any).carouselTl;
+    if (tl) {
+      // Desacelera a rolagem do carrossel no hover
+      gsap.to(tl, { timeScale: 0.15, duration: 1, ease: 'power3.out' });
+    }
+    // Efeito premium de scale na imagem
+    gsap.to(e.currentTarget, { scale: 1.05, duration: 0.6, ease: 'power3.out' });
+  });
+
+  const handleMouseLeave = contextSafe((e: React.MouseEvent<HTMLDivElement>) => {
+    const tl = (containerRef.current as any).carouselTl;
+    if (tl) {
+      // Retorna a velocidade normal
+      gsap.to(tl, { timeScale: 1, duration: 1, ease: 'power3.out' });
+    }
+    // Retorna o scale
+    gsap.to(e.currentTarget, { scale: 1, duration: 0.6, ease: 'power3.out' });
+  });
 
   return (
     <section ref={containerRef} className={styles.scrollCamera}>
@@ -87,17 +77,32 @@ export default function ScrollCamera({ card1Src, card2Src, card3Src }: ScrollCam
         Uma nova visão.
       </h2>
 
-      <div className={styles.cardsWrapper}>
-        <div ref={card1Ref} className={styles.card}>
-          <img src={card1Src} alt="Vision 1" className={styles.image} />
-        </div>
-        
-        <div ref={card2Ref} className={styles.card}>
-          <img src={card2Src} alt="Vision 2" className={styles.image} />
-        </div>
-        
-        <div ref={card3Ref} className={styles.card}>
-          <img src={card3Src} alt="Vision 3" className={styles.image} />
+      <div className={styles.cardsContainer}>
+        <div ref={trackRef} className={styles.track}>
+          <div className={styles.set}>
+            {baseCards.map((src, index) => (
+              <div 
+                key={`set1-${index}`} 
+                className={styles.card}
+                onMouseEnter={handleMouseEnter}
+                onMouseLeave={handleMouseLeave}
+              >
+                <img src={src} alt={`Vision ${index}`} className={styles.image} />
+              </div>
+            ))}
+          </div>
+          <div className={styles.set}>
+            {baseCards.map((src, index) => (
+              <div 
+                key={`set2-${index}`} 
+                className={styles.card}
+                onMouseEnter={handleMouseEnter}
+                onMouseLeave={handleMouseLeave}
+              >
+                <img src={src} alt={`Vision ${index}`} className={styles.image} />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

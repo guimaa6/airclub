@@ -22,11 +22,9 @@
 }
 
 .logo {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #fff;
-  letter-spacing: -0.02em;
   cursor: pointer;
+  display: flex;
+  align-items: center;
 }
 
 .links {

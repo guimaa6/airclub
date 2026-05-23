@@ -4,6 +4,7 @@ import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import styles from './Navbar.module.css';
+import Image from 'next/image';
 
 export default function Navbar() {
   const navRef = useRef<HTMLElement>(null);
@@ -19,7 +20,9 @@ export default function Navbar() {
   return (
     <nav ref={navRef} className={styles.navbar}>
       <div className={styles.container}>
-        <div className={styles.logo}>AirClub</div>
+        <div className={styles.logo}>
+          <Image src="/images/airlogo.png" alt="AirClub Logo" width={60} height={60} style={{ objectFit: 'contain' }} />
+        </div>
         
         <div className={styles.links}>
           <a href="#macbooks">MacBook</a>
