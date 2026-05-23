@@ -1,0 +1,148 @@
+.section {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15vh 2rem 10vh 2rem;
+  background-color: transparent; /* A cor é injetada globalmente */
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 5rem;
+  z-index: 2;
+}
+
+.headline {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #1d1d1f;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.subHeadline {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 500;
+  color: #86868b;
+  margin-top: 0.5rem;
+  letter-spacing: -0.015em;
+}
+
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 300px;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1200px;
+  z-index: 2;
+}
+
+.bentoCard {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #f5f5f7;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  will-change: transform, opacity;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  cursor: pointer;
+}
+
+.bentoCard:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.cardImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bentoCard:hover .cardImage {
+  transform: scale(1.05);
+}
+
+.cardContent {
+  position: relative;
+  z-index: 2;
+  padding: 2.5rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+  color: white;
+}
+
+.cardContent h3 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+
+.cardContent p {
+  font-size: 1.05rem;
+  opacity: 0.9;
+  margin: 0.5rem 0 0 0;
+  font-weight: 400;
+}
+
+/* Grid Layout Areas */
+.cardLarge {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.cardMedium {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+.cardSmall1 {
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+.cardSmall2 {
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+@media (max-width: 1024px) {
+  .bentoGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cardMedium {
+    grid-column: span 2;
+  }
+  .cardSmall1, .cardSmall2 {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .bentoGrid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 300px;
+  }
+  .cardLarge, .cardMedium, .cardSmall1, .cardSmall2 {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+  .cardContent {
+    padding: 1.5rem;
+  }
+}

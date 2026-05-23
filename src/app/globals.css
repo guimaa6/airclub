@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Cores Padrão (Dark Mode Inicial) */
+  --background: #030303;
+  --foreground: #ffffff;
+  
+  /* Variáveis de fonte Apple */
+  --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-apple);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  /* Transição de cor gerida pelo GSAP futuramente */
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Utilitários tipográficos Apple */
+.text-tracking-tight {
+  letter-spacing: -0.04em;
+}
+
+.text-tracking-normal {
+  letter-spacing: -0.015em;
+}
+
+.text-tracking-wide {
+  letter-spacing: 0.02em;
 }
