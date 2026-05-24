@@ -100,13 +100,13 @@ export default function IphoneShowcase() {
       <div className={styles.phonesWrapper}>
         <div ref={phoneLeftRef} className={`${styles.phone} ${styles.phoneLeft}`}>
           {/* Usando unsplash com aspecto vertical para simular tela de celular */}
-          <img src="https://images.unsplash.com/photo-1616348436168-de43ad0db179?q=80&w=800&auto=format&fit=crop" alt="Tela abstrata" className={styles.phoneImage} />
+          <img src="images/iphone17.png" alt="Tela abstrata" className={styles.phoneImage} />
         </div>
         <div ref={phoneCenterRef} className={`${styles.phone} ${styles.phoneCenter}`}>
-          <img src="https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=800&auto=format&fit=crop" alt="Tela dinâmica" className={styles.phoneImage} />
+          <img src="images/iphonepro.png" alt="Tela dinâmica" className={styles.phoneImage} />
         </div>
         <div ref={phoneRightRef} className={`${styles.phone} ${styles.phoneRight}`}>
-          <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop" alt="Tela vibrante" className={styles.phoneImage} />
+          <img src="/images/iphone13.png" alt="Tela vibrante" className={styles.phoneImage} />
         </div>
       </div>
     </section>

@@ -37,9 +37,9 @@ export default function Home() {
       <Hero />
       
       <ScrollCamera 
-        card1Src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?q=80&w=1000&auto=format&fit=crop"
-        card2Src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?q=80&w=1000&auto=format&fit=crop"
-        card3Src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?q=80&w=1000&auto=format&fit=crop"
+        card1Src="/images/macc.png"
+        card2Src="/images/iphone17.png"
+        card3Src="/images/iphone16.png"
       />
       
       {/* Elemento invisível usado como trigger para a mudança de tema global */}

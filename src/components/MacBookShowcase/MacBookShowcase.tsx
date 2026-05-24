@@ -68,7 +68,7 @@ export default function MacBookShowcase() {
       <div ref={laptopRef} className={styles.laptopContainer}>
         <div className={styles.screenBezel}>
           <img 
-            src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?q=80&w=2560&auto=format&fit=crop" 
+            src="/images/banner1.png" 
             alt="MacBook Pro Screen" 
             className={styles.screenImage} 
           />
